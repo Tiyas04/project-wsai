@@ -106,9 +106,18 @@ export default function FeesPage() {
                   { label: "Bank Name", value: SEMINAR_INFO.bankDetails.bankName },
                   { label: "Branch Name", value: SEMINAR_INFO.bankDetails.branchName },
                   {
-                    label: "IFSC Code",
+                    label: "IFS Code",
                     value: SEMINAR_INFO.bankDetails.ifscCode,
                     mono: true,
+                  },
+                  {
+                    label: "UPI ID",
+                    value: SEMINAR_INFO.bankDetails.upiId,
+                    mono: true,
+                  },
+                  {
+                    label: "Merchant Name",
+                    value: SEMINAR_INFO.bankDetails.merchantName,
                   },
                 ].map((row) => (
                   <div
@@ -135,7 +144,7 @@ export default function FeesPage() {
                 <p className="font-bold text-stone-900">
                   Need Help with Payment or Registration?
                 </p>
-                <div className="flex flex-wrap gap-4 pt-1">
+                <div className="flex flex-wrap gap-3 pt-1">
                   <a
                     href="tel:+916612462470"
                     className="font-mono inline-flex items-center gap-1.5 text-teal-800 font-bold hover:underline"
@@ -149,6 +158,13 @@ export default function FeesPage() {
                   >
                     <Mail className="w-3.5 h-3.5" />
                     {SEMINAR_INFO.contactEmail}
+                  </a>
+                  <a
+                    href={`mailto:${SEMINAR_INFO.secondaryEmail}`}
+                    className="font-mono inline-flex items-center gap-1.5 text-teal-800 font-bold hover:underline"
+                  >
+                    <Mail className="w-3.5 h-3.5" />
+                    {SEMINAR_INFO.secondaryEmail}
                   </a>
                 </div>
               </div>
@@ -172,7 +188,15 @@ export default function FeesPage() {
             </h3>
             <p className="text-stone-600 mb-5 max-w-2xl mx-auto text-sm sm:text-base">
               Please register via the official Google Form after completing your
-              fee payment to the Continuing Education, NIT Rourkela account.
+              fee payment to the{" "}
+              <strong className="text-stone-900">
+                {SEMINAR_INFO.bankDetails.accountName}
+              </strong>{" "}
+              bank account (or UPI:{" "}
+              <span className="font-mono font-bold text-orange-700">
+                {SEMINAR_INFO.bankDetails.upiId}
+              </span>
+              ).
             </p>
             <a
               href={SEMINAR_INFO.registrationUrl}

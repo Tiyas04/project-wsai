@@ -71,12 +71,23 @@ const Hero = () => {
           >
             <div className="flex flex-col items-center justify-center">
               <div
-                className={`mb-4 mt-4 transition-all duration-500 ease-out ${
+                className={`mb-4 mt-4 flex flex-wrap items-center justify-center gap-4 sm:gap-6 transition-all duration-500 ease-out ${
                   animationStates.logo ? "opacity-100 scale-100" : "opacity-0 scale-95"
                 }`}
               >
                 <div className="relative p-3 rounded-full bg-[#FFFDF9]/90 backdrop-blur-xl border-2 border-orange-300/80 shadow-[0_14px_44px_rgba(194,65,12,0.16)]">
-                  <SeminarLogo size={108} className="xl:w-32 xl:h-32" />
+                  <SeminarLogo size={104} className="xl:w-28 xl:h-28" />
+                </div>
+
+                <div className="flex flex-col items-center px-4 py-2.5 rounded-2xl bg-white/95 backdrop-blur-xl border-2 border-teal-300/80 shadow-[0_12px_34px_rgba(15,118,110,0.14)]">
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-teal-800 mb-1">
+                    Technically Sponsored By
+                  </span>
+                  <img
+                    src="/ieee-rourkela-subsection.jpg"
+                    alt="IEEE Rourkela Subsection"
+                    className="h-14 xl:h-16 w-auto object-contain rounded-lg"
+                  />
                 </div>
               </div>
 
@@ -175,7 +186,7 @@ const Hero = () => {
                         {SEMINAR_INFO.department}
                       </p>
                       <p className="text-sm xl:text-base font-bold text-teal-800 mt-1">
-                        {SEMINAR_INFO.lab} • Coordinator: Dr. Sandip Ghosal
+                        Technically Sponsored by {SEMINAR_INFO.technicalSponsor} • Coordinator: Dr. Sandip Ghosal
                       </p>
                       <p className="mt-2 text-sm xl:text-base text-stone-700 inline-flex items-center justify-center gap-1.5 leading-relaxed">
                         <MapPin className="w-4 h-4 text-orange-700 shrink-0" />
@@ -197,8 +208,20 @@ const Hero = () => {
       {/* MOBILE LAYOUT */}
       <div className="md:hidden relative min-h-screen flex flex-col overflow-hidden w-full">
         <div className="flex-1 flex flex-col items-center justify-center px-5 py-8 text-center relative z-10">
-          <div className="mb-3 mt-4 p-2.5 rounded-full bg-[#FFFDF9]/90 backdrop-blur-md border-2 border-orange-300 shadow-md">
-            <SeminarLogo size={84} />
+          <div className="mb-3 mt-4 flex items-center justify-center gap-3 flex-wrap">
+            <div className="p-2 rounded-full bg-[#FFFDF9]/90 backdrop-blur-md border-2 border-orange-300 shadow-md">
+              <SeminarLogo size={76} />
+            </div>
+            <div className="flex flex-col items-center px-3 py-2 rounded-2xl bg-white/95 border-2 border-teal-300/80 shadow-md">
+              <span className="font-mono text-[9px] font-bold uppercase tracking-wider text-teal-800 mb-0.5">
+                Technical Sponsor
+              </span>
+              <img
+                src="/ieee-rourkela-subsection.jpg"
+                alt="IEEE Rourkela Subsection"
+                className="h-11 w-auto object-contain rounded"
+              />
+            </div>
           </div>
 
           <p className="font-mono text-xs font-bold text-stone-900 tracking-wide px-4 py-1.5 rounded-full bg-[#FFFDF9]/90 backdrop-blur-md border border-teal-300 shadow-sm">
@@ -243,7 +266,7 @@ const Hero = () => {
               {SEMINAR_INFO.department}
             </p>
             <p className="text-xs font-bold text-teal-800 mt-1">
-              {SEMINAR_INFO.lab}
+              Technically Sponsored by {SEMINAR_INFO.technicalSponsor}
             </p>
             <p className="mt-1.5 text-xs text-stone-700 font-medium inline-flex items-start gap-1">
               <MapPin className="w-3.5 h-3.5 text-orange-700 shrink-0 mt-0.5" />

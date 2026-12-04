@@ -87,7 +87,7 @@ const AboutUs = () => {
                   {/* Running Book Folio Top */}
                   <div className="flex items-center justify-between border-b border-orange-200/80 pb-2 mb-3">
                     <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-teal-800">
-                      Vol. I • {SEMINAR_INFO.dates}
+                      Vol. I • {SEMINAR_INFO.dates} • {SEMINAR_INFO.technicalSponsor}
                     </span>
                     <div className="flex items-center gap-1">
                       <button

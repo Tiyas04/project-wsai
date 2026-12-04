@@ -11,6 +11,7 @@ import {
 import React, { useState, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import SeminarLogo from "./SeminarLogo";
+import { SEMINAR_INFO } from "./seminarData";
 
 const navigation = [
   { name: "Home", href: "/" },
@@ -31,7 +32,7 @@ const navigation = [
       { name: "Registration & Fee Details", href: "/RegDet" },
       {
         name: "Online Registration Form",
-        href: "https://forms.gle/dVSpTRVxTi5A9f3z9",
+        href: SEMINAR_INFO.registrationUrl,
         external: true,
       },
     ],

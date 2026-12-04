@@ -38,9 +38,11 @@ export default function Contact() {
                 <span className="font-semibold text-teal-300">
                   {SEMINAR_INFO.department}
                 </span>
-                , {SEMINAR_INFO.institute}. Bringing together academia and
-                industry experts on AI/ML, Quantum Electromagnetics, and
-                Antenna/RF Engineering.
+                , {SEMINAR_INFO.institute}, and{" "}
+                <span className="font-semibold text-amber-200">
+                  technically sponsored by {SEMINAR_INFO.technicalSponsor}
+                </span>
+                .
               </p>
 
               <div className="flex flex-wrap items-center gap-3 mt-6">
@@ -139,12 +141,20 @@ export default function Contact() {
 
                 <div className="flex items-start gap-3">
                   <Mail className="w-5 h-5 text-amber-300 mt-0.5 shrink-0" />
-                  <Link
-                    href="mailto:ghosals@nitrkl.ac.in"
-                    className="font-mono text-teal-200 hover:text-white underline"
-                  >
-                    ghosals@nitrkl.ac.in
-                  </Link>
+                  <div className="flex flex-col gap-1">
+                    <Link
+                      href={`mailto:${SEMINAR_INFO.contactEmail}`}
+                      className="font-mono text-teal-200 hover:text-white underline"
+                    >
+                      {SEMINAR_INFO.contactEmail}
+                    </Link>
+                    <Link
+                      href={`mailto:${SEMINAR_INFO.secondaryEmail}`}
+                      className="font-mono text-amber-200 hover:text-white underline text-sm"
+                    >
+                      {SEMINAR_INFO.secondaryEmail}
+                    </Link>
+                  </div>
                 </div>
 
                 <div className="flex items-start gap-3">
@@ -174,7 +184,15 @@ export default function Contact() {
               {SEMINAR_INFO.institute}
             </div>
 
-            <div className="flex items-center gap-6">
+            <div className="flex items-center gap-4">
+              <div className="relative h-14 px-2.5 rounded-xl overflow-hidden bg-white p-1.5 border border-teal-300/50 flex items-center justify-center">
+                <img
+                  src="/ieee-rourkela-subsection.jpg"
+                  alt="IEEE Rourkela Subsection"
+                  className="h-10 w-auto object-contain"
+                />
+              </div>
+
               <div className="relative w-14 h-14 rounded-xl overflow-hidden bg-white/15 p-1.5 backdrop-blur-md border border-teal-300/30 flex items-center justify-center">
                 <SeminarLogo size={44} />
               </div>

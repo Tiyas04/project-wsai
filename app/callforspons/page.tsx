@@ -34,6 +34,22 @@ function CallForSponsorshipPage() {
             </span>
             .
           </p>
+
+          <div className="mt-8 max-w-md mx-auto bg-white/95 backdrop-blur-md border-2 border-teal-300/80 rounded-2xl p-5 shadow-lg">
+            <span className="inline-block font-mono text-xs font-extrabold uppercase tracking-wider text-teal-800 bg-teal-50 border border-teal-200 px-3 py-1 rounded-full mb-3">
+              Technically Sponsored By
+            </span>
+            <div className="flex justify-center">
+              <img
+                src="/ieee-rourkela-subsection.jpg"
+                alt="IEEE Rourkela Subsection"
+                className="h-20 w-auto object-contain"
+              />
+            </div>
+            <p className="font-display text-sm font-bold text-stone-800 mt-2">
+              {SEMINAR_INFO.technicalSponsor}
+            </p>
+          </div>
         </div>
 
         <h3 className="font-display text-center text-3xl font-extrabold text-stone-900 mb-8">
@@ -148,6 +164,13 @@ function CallForSponsorshipPage() {
                 {SEMINAR_INFO.contactEmail}
               </a>
               <a
+                href={`mailto:${SEMINAR_INFO.secondaryEmail}`}
+                className="font-mono flex items-center gap-2 text-teal-800 font-bold hover:underline"
+              >
+                <Mail className="w-4 h-4 text-teal-700" />
+                {SEMINAR_INFO.secondaryEmail}
+              </a>
+              <a
                 href="tel:+916612462470"
                 className="font-mono flex items-center gap-2 text-teal-800 font-bold"
               >
@@ -192,10 +215,22 @@ function CallForSponsorshipPage() {
                   {SEMINAR_INFO.bankDetails.branchName}
                 </span>
               </div>
-              <div className="flex justify-between">
-                <span className="font-semibold text-stone-700">IFSC Code:</span>
+              <div className="flex justify-between border-b border-stone-200/70 pb-2">
+                <span className="font-semibold text-stone-700">IFS Code:</span>
                 <span className="font-mono font-bold text-orange-700">
                   {SEMINAR_INFO.bankDetails.ifscCode}
+                </span>
+              </div>
+              <div className="flex justify-between border-b border-stone-200/70 pb-2">
+                <span className="font-semibold text-stone-700">UPI ID:</span>
+                <span className="font-mono font-bold text-teal-800">
+                  {SEMINAR_INFO.bankDetails.upiId}
+                </span>
+              </div>
+              <div className="flex justify-between">
+                <span className="font-semibold text-stone-700">Merchant Name:</span>
+                <span className="font-bold text-stone-900">
+                  {SEMINAR_INFO.bankDetails.merchantName}
                 </span>
               </div>
             </div>
